@@ -8,6 +8,8 @@ interface PageProps {
 export default async function BlogDetails({ params }: PageProps) {
   const supabase = await createClient();
   const { id } = await params;
+  const { data: { user } } = await supabase.auth.getUser();
+  
   const { data: post, error } = await supabase
     .from("posts")
     .select("*")
@@ -17,6 +19,9 @@ export default async function BlogDetails({ params }: PageProps) {
   if (error || !post) {
     notFound();
   }
+
+  // Check if current user owns this post
+  const isOwner = user && user.id === post.user_id;
 
   return (
     <div className="min-h-screen py-8" style={{ backgroundColor: '#0F1115' }}>
@@ -38,7 +43,7 @@ export default async function BlogDetails({ params }: PageProps) {
 
           {/* Image */}
           {post.image_url && (
-            <div className="mb-6 rounded-lg overflow-hidden">
+            <div className="mb-6 rounded-lg overflow-hidden bg-gray-800">
               <img 
                 src={post.image_url} 
                 alt={post.title}
@@ -57,13 +62,23 @@ export default async function BlogDetails({ params }: PageProps) {
 
           {/* Footer */}
           <div className="mt-12 pt-6" style={{ borderTop: '1px solid #2A2D35' }}>
-            <a 
-              href="/blog" 
-              className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:opacity-80"
-              style={{ color: '#4AD7FF' }}
-            >
-              ← Back to all posts
-            </a>
+            <div className="flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center">
+              <a 
+                href="/blog" 
+                className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors hover:opacity-80"
+                style={{ color: '#4AD7FF' }}
+              >
+                ← Back to all posts
+              </a>
+              {isOwner && (
+                <a
+                  href={`/blog/${post.id}/edit`}
+                  className="px-4 py-2 rounded-md text-sm font-medium transition-colors hover:bg-blue-700 bg-blue-600 text-white"
+                >
+                  ✏️ Edit Post
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>

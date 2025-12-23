@@ -20,10 +20,9 @@ export default function DeletePostButton({ postId, onDeleted = null }) {
   return (
     <button
       onClick={handleDelete}
-      className="mt-2 px-3 py-1.5 rounded-md text-xs font-medium bg-red-600 hover:bg-red-700 text-white transition-colors"
-      style={{ display: 'block' }}
+      className="px-4 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-red-500/50"
     >
-      Delete
+      🗑️ Delete
     </button>
   );
 }

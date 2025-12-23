@@ -51,9 +51,18 @@ export default function Signup() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: '#0F1115' }}>
-      <div className="w-full max-w-md">
-        <div className="card p-8">
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="auth-background">
+        <div className="floating-shape"></div>
+        <div className="floating-shape"></div>
+        <div className="floating-shape"></div>
+        <div className="floating-shape"></div>
+      </div>
+      
+      {/* Content */}
+      <div className="w-full max-w-md auth-content">
+        <div className="card p-8" style={{ backgroundColor: 'rgba(26, 26, 36, 0.9)', backdropFilter: 'blur(10px)' }}>
           {/* Logo/Title */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2" style={{ color: '#E5E5E5' }}>

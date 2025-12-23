@@ -41,32 +41,32 @@ export default function CommentSection({ postId }) {
 
   return (
     <div className="mt-4">
-      <h4 className="font-semibold mb-2 text-sm" style={{ color: '#E5E5E5' }}>Comments</h4>
+      <h4 className="font-bold mb-3 text-sm bg-gradient-to-r from-[#667eea] to-[#06d6a0] bg-clip-text text-transparent">Comments</h4>
       <form onSubmit={handleAddComment} className="flex gap-2 mb-4">
         <input
           type="text"
           value={comment}
           onChange={e => setComment(e.target.value)}
-          className="flex-1 px-2 py-1 rounded bg-[#1A1C1F] border border-[#2A2D35] text-sm"
+          className="flex-1 px-3 py-2 rounded-lg bg-gradient-to-r from-[#1A1C1F] to-[#1f1f2e] border border-[#2A2D35] text-sm focus:outline-none focus:border-[#667eea] focus:ring-2 focus:ring-[#667eea]/20 transition-all"
           placeholder="Add a comment..."
           style={{ color: '#E5E5E5' }}
         />
         <button
           type="submit"
           disabled={loading}
-          className="btn-primary px-3 py-1 rounded text-black text-xs font-semibold"
+          className="btn-primary px-4 py-2 rounded-lg text-white text-xs font-semibold disabled:opacity-50"
         >
           Post
         </button>
       </form>
-      <div className="space-y-2">
+      <div className="space-y-2 max-h-32 overflow-y-auto">
         {comments.map(c => (
-          <div key={c.id} className="bg-[#181A1E] rounded px-3 py-2 text-sm" style={{ color: '#9CA3AF' }}>
-            <span className="font-medium" style={{ color: '#4AD7FF' }}>{c.user?.email || "User"}:</span> {c.content}
+          <div key={c.id} className="bg-gradient-to-r from-[#181A1E] to-[#1a1a24] rounded-lg px-3 py-2 text-sm border border-[#2A2D35] hover:border-[#667eea]/50 transition-all" style={{ color: '#9CA3AF' }}>
+            <span className="font-semibold bg-gradient-to-r from-[#667eea] to-[#06d6a0] bg-clip-text text-transparent">{c.user?.email || "User"}:</span> <span>{c.content}</span>
           </div>
         ))}
         {comments.length === 0 && (
-          <div className="text-xs" style={{ color: '#666' }}>No comments yet.</div>
+          <div className="text-xs text-center py-2" style={{ color: '#666' }}>No comments yet. Be the first! 💬</div>
         )}
       </div>
     </div>
